@@ -1,0 +1,21 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_DATABASE: Book_My_Doctor
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+
+  app:
+    build: .
+    container_name: my-doctor-app
+    ports:
+      - "8085:8085"
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/Book_My_Doctor?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
